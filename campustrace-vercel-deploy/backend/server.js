@@ -11,9 +11,16 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 
-// Global middleware
-app.use(cors());                 // same-origin deployment; CORS remains available for local development
+// Global middleware                // same-origin deployment; CORS remains available for local development
 app.use(express.json());         // parse JSON bodies
+
+const clientUrl = process.env.CLIENT_URL?.trim().replace(/\/+$/, "");
+
+app.use(cors(
+  clientUrl
+    ? { origin: clientUrl, credentials: true }
+    : { origin: true, credentials: true }
+));
 
 // Connect to MongoDB
 // Connect lazily in the serverless entry point; cached connection is reused across invocations.
