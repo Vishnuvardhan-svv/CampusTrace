@@ -4,7 +4,7 @@ This repository is configured for a **single Vercel project**: Vite builds the R
 
 ## Deploy
 
-1. Push the contents of this folder to a GitHub repository.
+1. Keep the application files at the repository root.
 2. In Vercel, choose **Add New → Project** and import that repository.
 3. Keep the project root as `./` (repository root). The included `vercel.json` supplies the build and output settings.
 4. In Vercel → Project → Settings → Environment Variables, add:
